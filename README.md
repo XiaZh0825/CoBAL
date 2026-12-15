@@ -184,3 +184,10 @@ Baselines (`random`, `qbc`, `entropy`, `coreset`) and the 100% fully supervised 
 | **DeepLabV3+** *(ResNet-50)* | Best Baseline (Entropy) | 71.94        | 67.04        | 94.00%           | 56.58         | 50.91        |
 |                              | **CoBAL (Ours)**        | **73.87**    | **69.56**    | **96.52%**       | **59.03**     | **52.53%**   |
 |                              | *Full (100%)*           | *76.53*      | —            | *100.00%*        | *60.36*       | *55.60%*     |
+
+### Qualitative segmentation analysis
+<img width="1636" height="1074" alt="fig6" src="https://github.com/user-attachments/assets/5fceec3c-56fc-4bae-856b-25a1d64f1c73" />
+
+
+
+
