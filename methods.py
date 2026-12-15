@@ -8,7 +8,6 @@ from tqdm import tqdm
 
 
 def _sharpen(probs: torch.Tensor, temperature: float, eps: float = 1e-7) -> torch.Tensor:
-    """Eq. (2) 数值稳定对数空间实现"""
     log_p = torch.log(probs.float().clamp(min=eps))
     return F.softmax(log_p / temperature, dim=1)
 
@@ -19,7 +18,6 @@ def _pixel_entropy(probs: torch.Tensor, eps: float = 1e-7) -> torch.Tensor:
 
 
 def _orig_transform(x: torch.Tensor, k: int) -> torch.Tensor:
-    """原论文三种自逆几何变换：水平翻转 / 垂直翻转 / 转置"""
     if k == 0:
         return torch.flip(x, dims=[-1])
     elif k == 1:
@@ -52,7 +50,6 @@ def _spatial_aggregate(score_map: torch.Tensor, aux_mask: torch.Tensor = None) -
 # ======================== 1. 无标注一致性损失 ========================
 
 def compute_cals_orig_loss(model: nn.Module, imgs_weak: torch.Tensor, temperature: float = 0.5) -> torch.Tensor:
-    """严格复现原版 CALS：水平翻转+垂直翻转+转置，无置信度门控 MSE"""
     probs_list, sharp_list = [], []
     for k in range(3):
         logits_aug = model(_orig_transform(imgs_weak, k))
@@ -74,12 +71,6 @@ def compute_cals_pp_loss(
     conf_thresh: float = 0.7,
     use_gate: bool = True,
 ) -> torch.Tensor:
-    """
-    升级版 CALS++：
-    - 弱视角（原图 + 水平翻转）无梯度生成平均概率并锐化 -> 目标分布 p_tilde
-    - 强视角（0.75x + 1.25x 多尺度强增强）带梯度对齐至目标分布
-    - 置信度门控（max_c p_bar > tau）抑制早期确认偏误
-    """
     h, w = imgs_weak.shape[-2:]
 
     with torch.no_grad():
