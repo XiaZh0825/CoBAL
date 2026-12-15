@@ -38,15 +38,13 @@ CoBAL/
 ---
 
 ## Environment Setup
-
-Experiments were conducted on Ubuntu 22.04 with NVIDIA L20 GPUs (48 GB), Python 3.10, PyTorch 2.2, CUDA 12.4, and `bfloat16` automatic mixed precision.
-
+Experiments were conducted on Ubuntu 22.04 with NVIDIA L20 GPUs (48 GB), Python 3.10.22, PyTorch 2.14.1, TorchVision 0.29.2, CUDA 13.0, and `bfloat16` automatic mixed precision.
 ```bash
 conda create -n cobal python=3.10 -y
 conda activate cobal
 
-# Install PyTorch 2.14.1 (select the CUDA wheel matching your driver/toolkit)
-pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu130
+# Install PyTorch 2.14.1 and matching TorchVision (select the CUDA wheel matching your driver/toolkit)
+pip install torch==2.14.1 torchvision --index-url [https://download.pytorch.org/whl/cu130](https://download.pytorch.org/whl/cu130)
 
 # Install remaining dependencies
 pip install -r requirements.txt
